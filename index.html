@@ -3,42 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FamilyFood – Unsere Familiengerichte</title>
+  <title>FamilyFood – Unsere Gerichte</title>
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Lora (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+  <!-- Google Fonts: Playfair Display (Serif) & DM Sans (Sans-Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Tailwind Konfiguration für die reduzierte mediterrane Farbpalette -->
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            linen: '#FAF7F2',
-            linenSoft: '#F3EEE6',
-            terracotta: '#C86D51',
-            terracottaDark: '#B35B40',
-            terracottaSoft: '#F8ECE8',
-            olive: '#6B7F5E',
-            oliveSoft: '#EEF2EB',
-            sandBorder: '#E8DFD3',
-            espresso: '#2D2A26',
-            espressoMuted: '#736B62',
+            limestone: '#FAF7F2',
+            sand: '#E8E0D5',
+            olive: {
+              DEFAULT: '#5A6E4E',
+              hover: '#48593E',
+              soft: '#EEF2EB',
+            },
+            terracotta: {
+              DEFAULT: '#C86D51',
+              hover: '#B25B41',
+              soft: '#F8ECE8',
+            },
+            espresso: '#2D2926',
+            muted: '#6E665E',
           },
           fontFamily: {
-            serif: ['"Lora"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 4px 24px -6px rgba(45, 42, 38, 0.06)',
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
           },
         },
       },
@@ -46,831 +45,658 @@
   </script>
 
   <style>
+    /* Sanfte Übergänge für mediterrane Ruhe */
     body {
       background-color: #FAF7F2;
-      color: #2D2A26;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #2D2926;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Dezente Einblend-Animation beim Auslosen eines Gerichts */
-    @keyframes fadeSlide {
-      0% {
-        opacity: 0.25;
+    .dish-fade {
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
         transform: translateY(4px);
       }
-      100% {
+      to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-
-    .animate-dish {
-      animation: fadeSlide 0.3s ease-out forwards;
-    }
-
-    /* Schlichte Scrollbar für horizontale Tabellenansicht */
-    ::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F3EEE6;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D6CBBF;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #C86D51;
-    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-terracotta selection:text-white">
-  <!-- Dezente mediterrane Kopflinie -->
-  <div class="h-1 w-full bg-terracotta"></div>
+<body class="font-sans min-h-screen flex flex-col">
+  <!-- Hauptcontainer -->
+  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-grow">
 
-  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-grow">
-    <!-- Schlichter Header -->
-    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 mb-8 border-b border-sandBorder">
+    <!-- Header -->
+    <header class="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-sand pb-5">
       <div>
-        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-olive block mb-1">
-          La Cucina di Famiglia
-        </span>
-        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso tracking-tight">
-          Family<span class="text-terracotta">Food</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-espresso">
+          FamilyFood
         </h1>
+        <p class="text-sm sm:text-base text-muted mt-1">
+          Unsere Gerichte · Zufallsidee &amp; Filter
+        </p>
       </div>
-      <p class="text-sm text-espressoMuted">
-        Unsere Familiengerichte auf einen Blick – filtern, entdecken &amp; auslosen.
-      </p>
+      <div class="text-xs sm:text-sm text-muted flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-olive"></span>
+        <span id="header-count">62 Gerichte gesamt</span>
+      </div>
     </header>
 
-    <!-- 1. HERO-BEREICH: LINKS ZUFALLSGERICHT, RECHTS KLICKBARE FILTER NEBENEINANDER -->
-    <section aria-label="Zufallsgericht und Filter" class="mb-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- LINKE SPALTE (7/12): Zufallsgericht-Karte -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-sandBorder shadow-soft p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta">
-                <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                Zufallsgericht
-              </span>
-              <span id="poolStatusText" class="text-xs text-espressoMuted">
-                Aus allen 62 Gerichten
-              </span>
-            </div>
+    <!-- Hero-Bereich: Links Zufallsgericht, Rechts Filter -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 sm:mb-14">
 
-            <!-- Ausgelostes Gericht & Badges -->
-            <div id="randomDishWrapper" class="animate-dish">
-              <h2
-                id="randomDishTitle"
-                class="font-serif text-2xl sm:text-4xl font-semibold text-espresso leading-snug break-words"
-              >
-                Lade Gericht...
-              </h2>
-
-              <!-- Aktive Eigenschaften des Zufallsgerichts -->
-              <div id="randomDishBadges" class="mt-5 flex flex-wrap gap-2">
-                <!-- Wird dynamisch per JS befüllt -->
-              </div>
-            </div>
+      <!-- Linke Spalte: Zufallsgericht (7/12 auf Desktop) -->
+      <div class="lg:col-span-7 bg-white border border-sand rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="text-xs font-medium uppercase tracking-widest text-olive">
+              Heutige Empfehlung
+            </span>
+            <button
+              id="btn-shuffle"
+              type="button"
+              onclick="pickRandomDish()"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-muted hover:text-espresso border border-sand hover:border-muted/50 rounded-full px-3.5 py-1.5 transition-colors cursor-pointer"
+              title="Neues Zufallsgericht würfeln"
+            >
+              <!-- Shuffle SVG Icon -->
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              Neues Zufallsgericht
+            </button>
           </div>
 
-          <!-- Unterer Bereich der Zufalls-Karte: Auslöse-Button & Google-Rezept-Link -->
-          <div class="mt-8 pt-5 border-t border-sandBorder/80 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button
-                id="newRandomBtn"
-                type="button"
-                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark active:scale-[0.99] text-white text-sm font-medium transition-all cursor-pointer"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 9A8 8 0 006.3 5.3L4 9m16 6l-2.3 3.7A8 8 0 014 15" />
-                </svg>
-                <span>Neues Zufallsgericht</span>
-              </button>
-
-              <a
-                id="recipeGoogleLink"
-                href="https://www.google.com/search?q=Rezept"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-linen hover:bg-linenSoft border border-sandBorder text-espresso hover:text-terracotta text-sm font-medium transition-colors"
-              >
-                <svg class="w-4 h-4 text-olive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="11" cy="11" r="7" />
-                  <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-                </svg>
-                <span>Rezept auf Google suchen</span>
-                <svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5M10 14L19 5M19 14v5H5V5h5" />
-                </svg>
-              </a>
-            </div>
+          <!-- Inhalt Zufallsgericht -->
+          <div id="random-dish-content" class="min-h-[140px] flex flex-col justify-center">
+            <!-- Wird dynamisch per JS befüllt -->
           </div>
         </div>
 
-        <!-- RECHTE SPALTE (5/12): Direkt klickbare Filter neben dem Zufallsgericht -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-sandBorder shadow-soft p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <h3 class="font-serif text-lg font-semibold text-espresso">
-                Filter nach Spalten
-              </h3>
-              <button
-                id="resetFiltersBtn"
-                type="button"
-                class="text-xs font-medium text-terracotta hover:text-terracottaDark underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                Filter zurücksetzen
-              </button>
-            </div>
+        <!-- Aktionsleiste unten in der Karte -->
+        <div id="random-dish-actions" class="mt-6 pt-5 border-t border-sand/70 flex flex-wrap items-center gap-3">
+          <!-- Google-Rezept-Link wird per JS eingefügt -->
+        </div>
+      </div>
 
-            <!-- Filter 1: Essen (Live-Suche) -->
-            <div class="mb-4">
-              <label for="searchEssenInput" class="sr-only">Essen suchen</label>
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-espressoMuted">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="7" />
-                    <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-                  </svg>
-                </span>
-                <input
-                  id="searchEssenInput"
-                  type="text"
-                  placeholder="Essen filtern (z. B. Pasta, Kartoffeln...)"
-                  class="w-full pl-9 pr-8 py-2 rounded-xl bg-linen border border-sandBorder text-sm text-espresso placeholder-espressoMuted/70 focus:outline-none focus:border-terracotta focus:bg-white transition-colors"
-                />
-                <button
-                  id="clearSearchBtn"
-                  type="button"
-                  aria-label="Suchbegriff löschen"
-                  class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-espressoMuted hover:text-terracotta cursor-pointer"
-                >
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Filter 2–6: Kompakte, sofort klickbare Segmented-Controls pro Spaltenüberschrift -->
-            <div class="divide-y divide-sandBorder/70">
-              <!-- Vorkochbar -->
-              <div class="py-2 flex items-center justify-between gap-3">
-                <span class="text-xs sm:text-sm font-medium text-espresso">Vorkochbar</span>
-                <div class="inline-flex p-0.5 rounded-lg bg-linen border border-sandBorder" data-filter-col="vorkochbar">
-                  <button type="button" data-val="all" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Alle</button>
-                  <button type="button" data-val="Ja" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Ja</button>
-                  <button type="button" data-val="Nein" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Nein</button>
-                </div>
-              </div>
-
-              <!-- Kinder-Kompatibel -->
-              <div class="py-2 flex items-center justify-between gap-3">
-                <span class="text-xs sm:text-sm font-medium text-espresso">Kinder-Kompatibel</span>
-                <div class="inline-flex p-0.5 rounded-lg bg-linen border border-sandBorder" data-filter-col="kinder">
-                  <button type="button" data-val="all" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Alle</button>
-                  <button type="button" data-val="Ja" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Ja</button>
-                  <button type="button" data-val="Nein" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Nein</button>
-                </div>
-              </div>
-
-              <!-- Zeitnaher Einkauf -->
-              <div class="py-2 flex items-center justify-between gap-3">
-                <span class="text-xs sm:text-sm font-medium text-espresso">Zeitnaher Einkauf</span>
-                <div class="inline-flex p-0.5 rounded-lg bg-linen border border-sandBorder" data-filter-col="einkauf">
-                  <button type="button" data-val="all" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Alle</button>
-                  <button type="button" data-val="Ja" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Ja</button>
-                  <button type="button" data-val="Nein" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Nein</button>
-                </div>
-              </div>
-
-              <!-- Einfach kochbar -->
-              <div class="py-2 flex items-center justify-between gap-3">
-                <span class="text-xs sm:text-sm font-medium text-espresso">Einfach kochbar</span>
-                <div class="inline-flex p-0.5 rounded-lg bg-linen border border-sandBorder" data-filter-col="einfach">
-                  <button type="button" data-val="all" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Alle</button>
-                  <button type="button" data-val="Ja" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Ja</button>
-                  <button type="button" data-val="Nein" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Nein</button>
-                </div>
-              </div>
-
-              <!-- Bestellung -->
-              <div class="pt-2 flex items-center justify-between gap-3">
-                <span class="text-xs sm:text-sm font-medium text-espresso">Bestellung</span>
-                <div class="inline-flex p-0.5 rounded-lg bg-linen border border-sandBorder" data-filter-col="bestellung">
-                  <button type="button" data-val="all" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Alle</button>
-                  <button type="button" data-val="Ja" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Ja</button>
-                  <button type="button" data-val="Nein" class="pill-btn px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer">Nein</button>
-                </div>
-              </div>
-            </div>
+      <!-- Rechte Spalte: Klickbare Filter (5/12 auf Desktop) -->
+      <div class="lg:col-span-5 bg-white border border-sand rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <h2 class="font-serif text-xl font-medium text-espresso">
+              Filter
+            </h2>
+            <button
+              id="btn-reset-filters"
+              type="button"
+              onclick="resetAllFilters()"
+              class="text-xs font-medium text-terracotta hover:text-terracotta-hover underline underline-offset-4 transition-opacity cursor-pointer hidden"
+            >
+              Filter zurücksetzen
+            </button>
           </div>
 
-          <!-- Trefferzähler unten in der Filterkarte -->
-          <div class="mt-4 pt-3 border-t border-sandBorder/70 flex items-center justify-between text-xs text-espressoMuted">
-            <span id="matchCounterText" class="font-medium">62 von 62 Gerichten</span>
-            <span>Klick auf Zeile wählt Gericht</span>
+          <p class="text-xs text-muted mb-4">
+            Wähle eine oder mehrere Eigenschaften, um die Auswahl und das Zufallsgericht sofort einzugrenzen.
+          </p>
+
+          <!-- Filter-Pills Container -->
+          <div id="filter-pills" class="flex flex-wrap gap-2.5">
+            <!-- Wird dynamisch per JS befüllt -->
           </div>
+        </div>
+
+        <!-- Trefferanzeige -->
+        <div class="mt-6 pt-5 border-t border-sand/70 flex items-center justify-between text-sm">
+          <span class="text-muted">Passende Auswahl:</span>
+          <span id="filter-match-count" class="font-medium text-espresso">
+            62 von 62 Gerichten
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- 2. SCHLICHTE, SORTIERBARE GERICHTE-TABELLE & RESPONSIVE MOBIL-KARTEN -->
-    <section aria-label="Alle Gerichte">
-      <div class="bg-white rounded-2xl border border-sandBorder shadow-soft overflow-hidden">
-        <!-- Desktop- & Tablet-Tabelle -->
-        <div class="hidden md:block overflow-x-auto">
+    <!-- Untere Sektion: Durchsuchbare Übersicht aller Gerichte -->
+    <section>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+        <h2 class="font-serif text-2xl font-medium text-espresso">
+          Alle Gerichte
+        </h2>
+
+        <!-- Schlichtes Suchfeld -->
+        <div class="relative w-full sm:w-72">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Gericht suchen..."
+            oninput="handleSearch(this.value)"
+            class="w-full bg-white border border-sand rounded-xl pl-10 pr-9 py-2 text-sm text-espresso placeholder:text-muted/70 focus:outline-none focus:border-olive transition-colors"
+          />
+          <button
+            id="btn-clear-search"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-espresso p-1 cursor-pointer"
+            title="Suche löschen"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabellen-Karte -->
+      <div class="bg-white border border-sand rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-linenSoft/80 border-b border-sandBorder text-espresso">
-                <th
-                  data-sort="essen"
-                  class="sort-th py-3.5 px-5 text-xs font-semibold uppercase tracking-wider cursor-pointer select-none hover:bg-linenSoft transition-colors"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <span>Essen</span>
-                    <span class="sort-indicator text-terracotta" data-col="essen">↑</span>
-                  </div>
-                </th>
-                <th
-                  data-sort="vorkochbar"
-                  class="sort-th py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-center cursor-pointer select-none hover:bg-linenSoft transition-colors"
-                >
-                  <div class="inline-flex items-center justify-center gap-1">
-                    <span>Vorkochbar</span>
-                    <span class="sort-indicator text-espressoMuted/50" data-col="vorkochbar">↕</span>
-                  </div>
-                </th>
-                <th
-                  data-sort="kinderKompatibel"
-                  class="sort-th py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-center cursor-pointer select-none hover:bg-linenSoft transition-colors"
-                >
-                  <div class="inline-flex items-center justify-center gap-1">
-                    <span>Kinder-Kompatibel</span>
-                    <span class="sort-indicator text-espressoMuted/50" data-col="kinderKompatibel">↕</span>
-                  </div>
-                </th>
-                <th
-                  data-sort="zeitnaherEinkauf"
-                  class="sort-th py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-center cursor-pointer select-none hover:bg-linenSoft transition-colors"
-                >
-                  <div class="inline-flex items-center justify-center gap-1">
-                    <span>Zeitnaher Einkauf</span>
-                    <span class="sort-indicator text-espressoMuted/50" data-col="zeitnaherEinkauf">↕</span>
-                  </div>
-                </th>
-                <th
-                  data-sort="einfachKochbar"
-                  class="sort-th py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-center cursor-pointer select-none hover:bg-linenSoft transition-colors"
-                >
-                  <div class="inline-flex items-center justify-center gap-1">
-                    <span>Einfach kochbar</span>
-                    <span class="sort-indicator text-espressoMuted/50" data-col="einfachKochbar">↕</span>
-                  </div>
-                </th>
-                <th
-                  data-sort="bestellung"
-                  class="sort-th py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-center cursor-pointer select-none hover:bg-linenSoft transition-colors"
-                >
-                  <div class="inline-flex items-center justify-center gap-1">
-                    <span>Bestellung</span>
-                    <span class="sort-indicator text-espressoMuted/50" data-col="bestellung">↕</span>
-                  </div>
-                </th>
+              <tr class="border-b border-sand bg-limestone/60 text-xs font-medium uppercase tracking-wider text-muted">
+                <th class="py-3.5 px-4 sm:px-6 min-w-[200px]">Gericht</th>
+                <th class="py-3.5 px-2.5 text-center whitespace-nowrap" title="Vorkochbar">Vorkochbar</th>
+                <th class="py-3.5 px-2.5 text-center whitespace-nowrap" title="Kinder-Kompatibel">Kinder</th>
+                <th class="py-3.5 px-2.5 text-center whitespace-nowrap" title="Zeitnaher Einkauf">Einkauf</th>
+                <th class="py-3.5 px-2.5 text-center whitespace-nowrap" title="Einfach kochbar">Einfach</th>
+                <th class="py-3.5 px-2.5 text-center whitespace-nowrap" title="Bestellung">Bestellung</th>
+                <th class="py-3.5 px-2.5 text-center whitespace-nowrap" title="Ballaststoffarm">Ballaststoffarm</th>
+                <th class="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap">Rezept</th>
               </tr>
             </thead>
-            <tbody id="dishesTableBody" class="divide-y divide-sandBorder/70 text-sm">
+            <tbody id="dishes-table-body" class="divide-y divide-sand/60 text-sm">
               <!-- Wird dynamisch per JS befüllt -->
             </tbody>
           </table>
         </div>
 
-        <!-- Mobile Kartenansicht (< md) -->
-        <div id="dishesMobileCards" class="md:hidden divide-y divide-sandBorder/70">
-          <!-- Wird dynamisch per JS befüllt -->
-        </div>
-
-        <!-- Leerer Zustand bei 0 Treffern -->
-        <div id="emptyState" class="hidden py-12 px-6 text-center">
-          <p class="font-serif text-lg font-medium text-espresso">
-            Keine Gerichte für diese Filterauswahl gefunden.
-          </p>
-          <p class="text-sm text-espressoMuted mt-1">
-            Passe oben deine Filter an oder setze sie zurück.
+        <!-- Leerer Zustand für die Tabelle -->
+        <div id="table-empty-state" class="hidden py-12 px-6 text-center">
+          <p class="font-serif text-lg text-espresso mb-1">Keine Gerichte gefunden</p>
+          <p class="text-sm text-muted mb-4">
+            Passe deine Filter oder den Suchbegriff an, um wieder Ergebnisse zu sehen.
           </p>
           <button
-            id="emptyResetBtn"
             type="button"
-            class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-linen hover:bg-linenSoft border border-sandBorder text-xs font-semibold text-espresso transition-colors cursor-pointer"
+            onclick="resetAllFilters()"
+            class="inline-flex items-center gap-2 bg-olive hover:bg-olive-hover text-white text-sm font-medium rounded-xl px-4 py-2 transition-colors cursor-pointer"
           >
             Alle Filter zurücksetzen
           </button>
         </div>
       </div>
     </section>
+
   </div>
 
   <!-- Dezenter Footer -->
-  <footer class="mt-10 border-t border-sandBorder py-6 text-center text-xs text-espressoMuted">
-    FamilyFood • 62 Familiengerichte
+  <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-sand/70 text-center sm:text-left text-xs text-muted flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <span>FamilyFood · Schlichte Rezept- &amp; Essensauswahl</span>
+    <span>Klicke auf ein Gericht in der Liste, um es oben als Empfehlung anzuzeigen.</span>
   </footer>
 
+  <!-- Anwendungslogik & Datenbasis -->
   <script>
-    // Vollständige Datenbasis (62 Gerichte aus "FamilyFood - Essen", leeres Feld bei Teerdich = false)
-    const RAW_DISHES = [
-      {"essen": "Lasagne", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Selbstgemachte Pizza", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Spaghetti Bolognese", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Nudeln mit Garnelen und Speck", "vorkochbar": true, "kinderKompatibel": false, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Schnitzel mit Pommes", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Kotelett mit Kartoffeln", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Panierter Fisch mit Kartoffelbrei", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Gulasch mit Nudeln", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Hühnersuppe", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Gebackenes Hähnchen mit Kartoffeln", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Sauerbraten mit Knödel", "vorkochbar": false, "kinderKompatibel": false, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Schäufele mit Knödel", "vorkochbar": false, "kinderKompatibel": false, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Königsberger Klopse", "vorkochbar": false, "kinderKompatibel": false, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Thailändisch mit Reis", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Hühnerfrikassee mit Reis", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Mehlklöße", "vorkochbar": false, "kinderKompatibel": false, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Gyros Wraps", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Speck-Eier Sosse mit Kartoffel", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Mac&Cheese", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Nudelauflauf", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Curry Wurst mit Pommes", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Rahmgeschnetzeltes mit Spätzle", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Flietten", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Lachs mit Ofengemüse", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Langos", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Grillen", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Maultaschen", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Käsespätzle", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Spaghetti mit Thunfisch", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Rouladen mit Klösen", "vorkochbar": false, "kinderKompatibel": false, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Mojo Kartoffeln", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Dämscha", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Quiche Lorraine", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Hackbällchen Toscana mit Reis", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Hamburger", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": true, "bestellung": false},
-      {"essen": "falscher Hase", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Salzbraten", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Spaghetti Carbonara", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Tortellini", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Chicken Nuggets", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Kartoffelsalat", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Nudelsalat", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Sandwichmaker Sandwiches", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Schweinefiletmedaillons mit Spätzle", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Wurstsalat", "vorkochbar": true, "kinderKompatibel": false, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Teerdich", "vorkochbar": true, "kinderKompatibel": false, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "gefüllte Paprika", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Spaghetti mit Pesto", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Frikadellen mit Kartoffelbrei", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Pizzabrötchen", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Miesmuscheln mit Pasta", "vorkochbar": false, "kinderKompatibel": false, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Kartoffegratin", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Hot Dog", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Kasspressknödel", "vorkochbar": true, "kinderKompatibel": false, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Chili Con Carne", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Hähnchen mit Kartoffeln in der Fettpfanne", "vorkochbar": false, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Raclette", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": false, "bestellung": false},
-      {"essen": "Fondue", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": true, "einfachKochbar": true, "bestellung": false},
-      {"essen": "Zum Bestellen - Indisch", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": true},
-      {"essen": "Zum Bestellen - Pizza", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": true},
-      {"essen": "Zum Bestellen - Döner", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": true},
-      {"essen": "Zum Bestellen - McDonalds, KFC,..", "vorkochbar": true, "kinderKompatibel": true, "zeitnaherEinkauf": false, "einfachKochbar": true, "bestellung": true}
+    /**
+     * Exakte Datenbasis aller 62 Gerichte aus der Google-Tabelle „FamilyFood“ (Blatt „Essen“).
+     */
+    const DISHES = [
+      {"name":"Lasagne","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Selbstgemachte Pizza","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Spaghetti Bolognese","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Nudeln mit Garnelen und Speck","vorkochbar":true,"kinder":false,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Schnitzel mit Pommes","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Kotelett mit Kartoffeln","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Panierter Fisch mit Kartoffelbrei","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Gulasch mit Nudeln","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Hühnersuppe","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Gebackenes Hähnchen mit Kartoffeln","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Sauerbraten mit Knödel","vorkochbar":false,"kinder":false,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Schäufele mit Knödel","vorkochbar":false,"kinder":false,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Königsberger Klopse","vorkochbar":false,"kinder":false,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Thailändisch mit Reis","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Hühnerfrikassee mit Reis","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Mehlklöße","vorkochbar":false,"kinder":false,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Gyros Wraps","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Speck-Eier Sosse mit Kartoffel","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Mac&Cheese","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Nudelauflauf","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Curry Wurst mit Pommes","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Rahmgeschnetzeltes mit Spätzle","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Flieten","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Lachs mit Ofengemüse","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Langos","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Grillen","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Maultaschen","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":true,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Käsespätzle","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Spaghetti mit Thunfisch","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Rouladen mit Klösen","vorkochbar":false,"kinder":false,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Mojo Kartoffeln","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Dämscha","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Quiche Lorraine","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Hackbällchen Toscana mit Reis","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Hamburger","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"falscher Hase","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Salzbraten","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Spaghetti Carbonara","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Tortellini","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Chicken Nuggets","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Kartoffelsalat","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Nudelsalat","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Sandwichmaker Sandwiches","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":true,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Schweinefiletmedaillons mit Spätzle","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Wurstsalat","vorkochbar":true,"kinder":false,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Teerdich","vorkochbar":true,"kinder":false,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"gefüllte Paprika","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Spaghetti mit Pesto","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":true,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Frikadellen mit Kartoffelbrei","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Pizzabrötchen","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Miesmuscheln mit Pasta","vorkochbar":false,"kinder":false,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Kartoffegratin","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":true,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Hot Dog","vorkochbar":false,"kinder":true,"einkauf":false,"einfach":true,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Kasspressknödel","vorkochbar":true,"kinder":false,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Chili Con Carne","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Hähnchen mit Kartoffeln in der Fettpfanne","vorkochbar":false,"kinder":true,"einkauf":true,"einfach":false,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Raclette","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":false,"bestellung":false,"ballaststoffarm":false},
+      {"name":"Fondue","vorkochbar":true,"kinder":true,"einkauf":true,"einfach":true,"bestellung":false,"ballaststoffarm":true},
+      {"name":"Zum Bestellen - Indisch","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":true,"bestellung":true,"ballaststoffarm":true},
+      {"name":"Zum Bestellen - Pizza","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":true,"bestellung":true,"ballaststoffarm":false},
+      {"name":"Zum Bestellen - Döner","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":true,"bestellung":true,"ballaststoffarm":false},
+      {"name":"Zum Bestellen - McDonalds, KFC,..","vorkochbar":true,"kinder":true,"einkauf":false,"einfach":true,"bestellung":true,"ballaststoffarm":false}
     ];
-
-    // Normalisierung auf "Ja" / "Nein" für einheitliche Filter- und Tabellenlogik
-    const DISHES = RAW_DISHES.map((d, idx) => ({
-      id: idx,
-      essen: d.essen,
-      vorkochbar: d.vorkochbar ? "Ja" : "Nein",
-      kinderKompatibel: d.kinderKompatibel ? "Ja" : "Nein",
-      zeitnaherEinkauf: d.zeitnaherEinkauf ? "Ja" : "Nein",
-      einfachKochbar: d.einfachKochbar ? "Ja" : "Nein",
-      bestellung: d.bestellung ? "Ja" : "Nein"
-    }));
-
-    // Metadaten der 5 Eigenschafts-Spalten für Badges
-    const PROPERTY_LABELS = [
-      { key: "vorkochbar", label: "Vorkochbar" },
-      { key: "kinderKompatibel", label: "Kinder-Kompatibel" },
-      { key: "zeitnaherEinkauf", label: "Zeitnaher Einkauf" },
-      { key: "einfachKochbar", label: "Einfach kochbar" },
-      { key: "bestellung", label: "Bestellung" }
-    ];
-
-    // Filter- und Sortierzustand
-    const state = {
-      search: "",
-      vorkochbar: "all",
-      kinder: "all",
-      einkauf: "all",
-      einfach: "all",
-      bestellung: "all",
-      sortCol: "essen",
-      sortDir: "asc",
-      currentDish: null
-    };
-
-    // DOM-Elemente
-    const searchEssenInput = document.getElementById("searchEssenInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
-    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
-    const emptyResetBtn = document.getElementById("emptyResetBtn");
-    const dishesTableBody = document.getElementById("dishesTableBody");
-    const dishesMobileCards = document.getElementById("dishesMobileCards");
-    const emptyState = document.getElementById("emptyState");
-
-    const randomDishWrapper = document.getElementById("randomDishWrapper");
-    const randomDishTitle = document.getElementById("randomDishTitle");
-    const randomDishBadges = document.getElementById("randomDishBadges");
-    const newRandomBtn = document.getElementById("newRandomBtn");
-    const recipeGoogleLink = document.getElementById("recipeGoogleLink");
-    const poolStatusText = document.getElementById("poolStatusText");
-    const matchCounterText = document.getElementById("matchCounterText");
 
     /**
-     * Prüft, ob aktuell mindestens ein Filter aktiv ist.
+     * Definition der 6 Filterkategorien anhand der Tabellenüberschriften.
      */
-    function hasActiveFilters() {
-      return (
-        state.search.trim().length > 0 ||
-        state.vorkochbar !== "all" ||
-        state.kinder !== "all" ||
-        state.einkauf !== "all" ||
-        state.einfach !== "all" ||
-        state.bestellung !== "all"
-      );
+    const FILTER_DEFINITIONS = [
+      { key: 'vorkochbar', label: 'Vorkochbar' },
+      { key: 'kinder', label: 'Kinder-Kompatibel' },
+      { key: 'einkauf', label: 'Zeitnaher Einkauf' },
+      { key: 'einfach', label: 'Einfach kochbar' },
+      { key: 'bestellung', label: 'Bestellung' },
+      { key: 'ballaststoffarm', label: 'Ballaststoffarm' },
+    ];
+
+    // App-Zustand
+    const activeFilters = new Set();
+    let searchQuery = '';
+    let currentRandomDish = null;
+
+    /**
+     * Erzeugt den Google-Rezept-Suchlink für ein Gericht.
+     */
+    function getGoogleRecipeUrl(dishName) {
+      return `https://www.google.com/search?q=${encodeURIComponent(dishName + ' Rezept')}`;
     }
 
     /**
-     * Filtert und sortiert die Gerichte gemäß aktuellem Zustand.
+     * Gibt alle Gerichte zurück, die zu den aktiven Filtern und dem Suchbegriff passen.
      */
     function getFilteredDishes() {
-      const query = state.search.trim().toLowerCase();
-
-      const filtered = DISHES.filter((dish) => {
-        if (query && !dish.essen.toLowerCase().includes(query)) return false;
-        if (state.vorkochbar !== "all" && dish.vorkochbar !== state.vorkochbar) return false;
-        if (state.kinder !== "all" && dish.kinderKompatibel !== state.kinder) return false;
-        if (state.einkauf !== "all" && dish.zeitnaherEinkauf !== state.einkauf) return false;
-        if (state.einfach !== "all" && dish.einfachKochbar !== state.einfach) return false;
-        if (state.bestellung !== "all" && dish.bestellung !== state.bestellung) return false;
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+      return DISHES.filter((dish) => {
+        for (const filterKey of activeFilters) {
+          if (!dish[filterKey]) return false;
+        }
+        if (normalizedQuery && !dish.name.toLowerCase().includes(normalizedQuery)) {
+          return false;
+        }
         return true;
       });
-
-      filtered.sort((a, b) => {
-        const col = state.sortCol;
-        const dir = state.sortDir === "asc" ? 1 : -1;
-
-        if (col === "essen") {
-          return a.essen.localeCompare(b.essen, "de", { sensitivity: "base" }) * dir;
-        }
-
-        const rank = (val) => (val === "Ja" ? 1 : 0);
-        const diff = rank(a[col]) - rank(b[col]);
-        if (diff !== 0) return diff * dir;
-
-        return a.essen.localeCompare(b.essen, "de", { sensitivity: "base" });
-      });
-
-      return filtered;
     }
 
     /**
-     * Zeigt ein konkretes Gericht in der Zufallsgericht-Karte inkl. Google-Rezeptlink an.
+     * Prüft, ob ein Gericht noch zu den aktuell gesetzten Eigenschaftsfiltern passt.
      */
-    function displayFeaturedDish(dish) {
-      if (!dish) {
-        state.currentDish = null;
-        randomDishTitle.textContent = "Kein Gericht in dieser Auswahl";
-        randomDishBadges.innerHTML = `
-          <span class="text-xs text-espressoMuted">
-            Bitte passe rechts die Filter an, um ein passendes Gericht auszulosen.
-          </span>
-        `;
-        recipeGoogleLink.classList.add("pointer-events-none", "opacity-40");
-        recipeGoogleLink.href = "https://www.google.com/search?q=Rezept";
+    function dishMatchesFilters(dish) {
+      if (!dish) return false;
+      for (const filterKey of activeFilters) {
+        if (!dish[filterKey]) return false;
+      }
+      if (searchQuery.trim() && !dish.name.toLowerCase().includes(searchQuery.trim().toLowerCase())) {
+        return false;
+      }
+      return true;
+    }
+
+    /**
+     * Wählt ein zufälliges Gericht aus der aktuell gefilterten Liste aus.
+     * Vermeidet nach Möglichkeit dasselbe Gericht zweimal hintereinander.
+     */
+    function pickRandomDish() {
+      const pool = getFilteredDishes();
+      if (pool.length === 0) {
+        currentRandomDish = null;
+        renderRandomDish();
         return;
       }
 
-      state.currentDish = dish;
+      if (pool.length === 1) {
+        currentRandomDish = pool[0];
+      } else {
+        let candidate;
+        let attempts = 0;
+        do {
+          candidate = pool[Math.floor(Math.random() * pool.length)];
+          attempts++;
+        } while (currentRandomDish && candidate.name === currentRandomDish.name && attempts < 10);
+        currentRandomDish = candidate;
+      }
 
-      // Einblend-Animation neu starten
-      randomDishWrapper.classList.remove("animate-dish");
-      void randomDishWrapper.offsetWidth;
-      randomDishWrapper.classList.add("animate-dish");
+      renderRandomDish();
+      renderTable();
+    }
 
-      randomDishTitle.textContent = dish.essen;
+    /**
+     * Übernimmt ein gezielt angeklicktes Gericht aus der Liste nach oben.
+     */
+    function selectDishAsFeatured(dishName) {
+      const found = DISHES.find((d) => d.name === dishName);
+      if (!found) return;
+      currentRandomDish = found;
+      renderRandomDish();
+      renderTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      // Google-Suchlink für Rezept aktualisieren
-      recipeGoogleLink.classList.remove("pointer-events-none", "opacity-40");
-      recipeGoogleLink.href = `https://www.google.com/search?q=${encodeURIComponent(dish.essen + " Rezept")}`;
+    /**
+     * Schaltet einen Filter-Button um und aktualisiert Ansicht & Zufallsgericht.
+     */
+    function toggleFilter(key) {
+      if (activeFilters.has(key)) {
+        activeFilters.delete(key);
+      } else {
+        activeFilters.add(key);
+      }
 
-      // Aktive Eigenschaften ("Ja") als olivengrüne Badges darstellen
-      const activeBadges = PROPERTY_LABELS.filter((prop) => dish[prop.key] === "Ja").map(
-        (prop) => `
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-oliveSoft text-olive border border-olive/20">
-            <span class="w-1.5 h-1.5 rounded-full bg-olive"></span>
-            ${prop.label}
+      if (!dishMatchesFilters(currentRandomDish)) {
+        pickRandomDish();
+      }
+
+      renderFilters();
+      renderTable();
+    }
+
+    /**
+     * Setzt alle Filter und die Suche zurück.
+     */
+    function resetAllFilters() {
+      activeFilters.clear();
+      searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.value = '';
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (clearBtn) clearBtn.classList.add('hidden');
+
+      if (!currentRandomDish) {
+        pickRandomDish();
+      }
+
+      renderFilters();
+      renderTable();
+    }
+
+    /**
+     * Aktualisiert den Suchbegriff.
+     */
+    function handleSearch(val) {
+      searchQuery = val || '';
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+      }
+
+      if (!dishMatchesFilters(currentRandomDish)) {
+        pickRandomDish();
+      }
+
+      renderFilters();
+      renderTable();
+    }
+
+    /**
+     * Löscht den Suchbegriff.
+     */
+    function clearSearch() {
+      handleSearch('');
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+    }
+
+    /**
+     * Rendert die Filter-Pills rechts neben dem Zufallsgericht.
+     */
+    function renderFilters() {
+      const container = document.getElementById('filter-pills');
+      const resetBtn = document.getElementById('btn-reset-filters');
+      const matchCountEl = document.getElementById('filter-match-count');
+
+      const filteredCount = getFilteredDishes().length;
+      if (matchCountEl) {
+        matchCountEl.textContent = `${filteredCount} von ${DISHES.length} Gerichten`;
+      }
+
+      if (resetBtn) {
+        const hasAnyFilter = activeFilters.size > 0 || searchQuery.trim().length > 0;
+        resetBtn.classList.toggle('hidden', !hasAnyFilter);
+      }
+
+      container.innerHTML = FILTER_DEFINITIONS.map((f) => {
+        const isActive = activeFilters.has(f.key);
+        const baseClasses =
+          'px-4 py-2 rounded-full text-sm font-medium border transition-all duration-150 cursor-pointer inline-flex items-center gap-2 select-none';
+        const stateClasses = isActive
+          ? 'bg-olive text-white border-olive hover:bg-olive-hover'
+          : 'bg-limestone/70 text-espresso border-sand hover:border-olive/50 hover:bg-olive-soft/60';
+
+        const checkIcon = isActive
+          ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+          : `<span class="w-2 h-2 rounded-full bg-sand"></span>`;
+
+        return `
+          <button
+            type="button"
+            onclick="toggleFilter('${f.key}')"
+            class="${baseClasses} ${stateClasses}"
+            aria-pressed="${isActive}"
+          >
+            ${checkIcon}
+            <span>${f.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Rendert die linke Hero-Karte mit dem aktuellen Zufallsgericht.
+     */
+    function renderRandomDish() {
+      const contentEl = document.getElementById('random-dish-content');
+      const actionsEl = document.getElementById('random-dish-actions');
+      const shuffleBtn = document.getElementById('btn-shuffle');
+
+      if (!currentRandomDish) {
+        if (shuffleBtn) shuffleBtn.classList.add('opacity-40', 'pointer-events-none');
+        contentEl.innerHTML = `
+          <div class="dish-fade py-2">
+            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-espresso mb-2">
+              Kein Gericht passt zu dieser Auswahl
+            </h3>
+            <p class="text-sm text-muted">
+              Mit der aktuellen Filterkombination gibt es leider keinen Treffer. Setze die Filter zurück, um wieder Ideen zu erhalten.
+            </p>
+          </div>
+        `;
+        actionsEl.innerHTML = `
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="inline-flex items-center gap-2 bg-olive hover:bg-olive-hover text-white text-sm font-medium rounded-xl px-5 py-2.5 transition-colors cursor-pointer"
+          >
+            Filter zurücksetzen
+          </button>
+        `;
+        return;
+      }
+
+      if (shuffleBtn) shuffleBtn.classList.remove('opacity-40', 'pointer-events-none');
+
+      const tagsHtml = FILTER_DEFINITIONS.filter((f) => currentRandomDish[f.key])
+        .map(
+          (f) => `
+          <span class="inline-flex items-center text-xs font-medium px-3 py-1 rounded-full ${
+            f.key === 'bestellung'
+              ? 'bg-terracotta-soft text-terracotta border border-terracotta/20'
+              : 'bg-olive-soft text-olive border border-olive/15'
+          }">
+            ${f.label}
           </span>
         `
-      );
+        )
+        .join('');
 
-      if (activeBadges.length > 0) {
-        randomDishBadges.innerHTML = activeBadges.join("");
-      } else {
-        randomDishBadges.innerHTML = `
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-linen text-espressoMuted border border-sandBorder">
-            Klassisches Familiengericht
-          </span>
-        `;
-      }
-    }
+      contentEl.innerHTML = `
+        <div class="dish-fade">
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-tight mb-4">
+            ${escapeHtml(currentRandomDish.name)}
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            ${tagsHtml || '<span class="text-xs text-muted italic">Keine besonderen Filter-Eigenschaften markiert</span>'}
+          </div>
+        </div>
+      `;
 
-    /**
-     * Wählt ein Zufallsgericht aus der aktuell gefilterten Liste aus.
-     */
-    function pickRandomDish(filteredList, avoidSame = true) {
-      if (filteredList.length === 0) {
-        displayFeaturedDish(null);
-        return;
-      }
-
-      let candidates = filteredList;
-      if (avoidSame && state.currentDish && filteredList.length > 1) {
-        candidates = filteredList.filter((d) => d.id !== state.currentDish.id);
-      }
-
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-      displayFeaturedDish(chosen);
-    }
-
-    /**
-     * Formatiert einen Zellenwert ("Ja" / "Nein") schlicht und mediterran.
-     */
-    function renderTableCellBadge(val) {
-      if (val === "Ja") {
-        return `
-          <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-oliveSoft text-olive">
-            Ja
-          </span>
-        `;
-      }
-      return `
-        <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-linen text-espressoMuted">
-          Nein
-        </span>
+      const recipeUrl = getGoogleRecipeUrl(currentRandomDish.name);
+      actionsEl.innerHTML = `
+        <a
+          href="${recipeUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-terracotta hover:bg-terracotta-hover text-white text-sm font-medium rounded-xl px-5 py-2.5 transition-colors"
+        >
+          <!-- Google Search / External Icon -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Rezept auf Google suchen</span>
+          <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
       `;
     }
 
     /**
-     * Aktualisiert das Aussehen der klickbaren Filter-Pills.
+     * Rendert die übersichtliche Gerichte-Tabelle unterhalb des Hero-Bereichs.
      */
-    function syncFilterPillsUI() {
-      document.querySelectorAll("[data-filter-col]").forEach((group) => {
-        const col = group.getAttribute("data-filter-col");
-        const activeVal = state[col];
-
-        group.querySelectorAll(".pill-btn").forEach((btn) => {
-          const val = btn.getAttribute("data-val");
-          if (val === activeVal) {
-            btn.classList.add("bg-white", "text-terracotta", "shadow-xs");
-            btn.classList.remove("text-espressoMuted", "hover:text-espresso");
-          } else {
-            btn.classList.remove("bg-white", "text-terracotta", "shadow-xs");
-            btn.classList.add("text-espressoMuted", "hover:text-espresso");
-          }
-        });
-      });
-    }
-
-    /**
-     * Aktualisiert die Sortierindikatoren in den Tabellenüberschriften.
-     */
-    function syncSortIndicatorsUI() {
-      document.querySelectorAll(".sort-indicator").forEach((el) => {
-        const col = el.getAttribute("data-col");
-        if (col === state.sortCol) {
-          el.textContent = state.sortDir === "asc" ? "↑" : "↓";
-          el.classList.remove("text-espressoMuted/50");
-          el.classList.add("text-terracotta");
-        } else {
-          el.textContent = "↕";
-          el.classList.remove("text-terracotta");
-          el.classList.add("text-espressoMuted/50");
-        }
-      });
-    }
-
-    /**
-     * Schützt Text vor HTML-Injection.
-     */
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    /**
-     * Rendert Desktop-Tabelle, Mobile-Kartenansicht, Zähler und aktualisiert bei Bedarf das Zufallsgericht.
-     */
-    function updateView(ensureRandomMatchesFilter = true) {
+    function renderTable() {
+      const tbody = document.getElementById('dishes-table-body');
+      const emptyState = document.getElementById('table-empty-state');
       const filtered = getFilteredDishes();
 
-      // Zähler & Pool-Hinweis aktualisieren
-      matchCounterText.textContent = `${filtered.length} von ${DISHES.length} Gerichten`;
-      if (filtered.length === DISHES.length) {
-        poolStatusText.textContent = `Aus allen ${DISHES.length} Gerichten`;
-      } else {
-        poolStatusText.textContent = `Aus ${filtered.length} gefilterten Gerichten`;
-      }
-
-      // Reset-Button nur sichtbar/hervorgehoben wenn Filter aktiv
-      if (hasActiveFilters()) {
-        resetFiltersBtn.classList.remove("opacity-40", "pointer-events-none");
-      } else {
-        resetFiltersBtn.classList.add("opacity-40", "pointer-events-none");
-      }
-
-      // Suchfeld-Löschen-Button steuern
-      if (state.search.trim().length > 0) {
-        clearSearchBtn.classList.remove("hidden");
-      } else {
-        clearSearchBtn.classList.add("hidden");
-      }
-
-      // Falls aktuelles Zufallsgericht nicht mehr in den gefilterten Ergebnissen liegt, automatisch neu auslosen
-      if (ensureRandomMatchesFilter) {
-        const stillValid =
-          state.currentDish && filtered.some((d) => d.id === state.currentDish.id);
-        if (!stillValid) {
-          pickRandomDish(filtered, false);
-        }
-      }
-
-      // Leerer Zustand
       if (filtered.length === 0) {
-        dishesTableBody.innerHTML = "";
-        dishesMobileCards.innerHTML = "";
-        emptyState.classList.remove("hidden");
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add("hidden");
+      emptyState.classList.add('hidden');
 
-      // 1. Desktop-Tabellenzeilen rendern
-      dishesTableBody.innerHTML = filtered
+      tbody.innerHTML = filtered
         .map((dish) => {
-          const isSelected = state.currentDish && state.currentDish.id === dish.id;
+          const isFeatured = currentRandomDish && currentRandomDish.name === dish.name;
+          const rowBg = isFeatured ? 'bg-olive-soft/45' : 'hover:bg-limestone/70';
+
+          const dot = (val, isOrder = false) =>
+            val
+              ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full ${
+                  isOrder ? 'bg-terracotta-soft text-terracotta' : 'bg-olive-soft text-olive'
+                }" title="Ja">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                 </span>`
+              : `<span class="inline-block w-1.5 h-1.5 rounded-full bg-sand" title="Nein"></span>`;
+
+          const safeNameAttr = escapeHtml(dish.name).replace(/'/g, '&#39;');
+          const recipeUrl = getGoogleRecipeUrl(dish.name);
+
           return `
-            <tr
-              data-dish-id="${dish.id}"
-              class="dish-row cursor-pointer transition-colors ${isSelected ? "bg-terracottaSoft/45" : "hover:bg-linen/70"}"
-            >
-              <td class="py-3 px-5 font-medium text-espresso">
-                ${escapeHtml(dish.essen)}
+            <tr class="${rowBg} transition-colors">
+              <td class="py-3.5 px-4 sm:px-6 font-medium text-espresso">
+                <button
+                  type="button"
+                  onclick="selectDishAsFeatured('${safeNameAttr}')"
+                  class="text-left hover:text-olive transition-colors cursor-pointer flex items-center gap-2"
+                  title="Oben als Empfehlung anzeigen"
+                >
+                  ${isFeatured ? '<span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>' : ''}
+                  <span>${escapeHtml(dish.name)}</span>
+                </button>
               </td>
-              <td class="py-3 px-4 text-center">
-                ${renderTableCellBadge(dish.vorkochbar)}
-              </td>
-              <td class="py-3 px-4 text-center">
-                ${renderTableCellBadge(dish.kinderKompatibel)}
-              </td>
-              <td class="py-3 px-4 text-center">
-                ${renderTableCellBadge(dish.zeitnaherEinkauf)}
-              </td>
-              <td class="py-3 px-4 text-center">
-                ${renderTableCellBadge(dish.einfachKochbar)}
-              </td>
-              <td class="py-3 px-4 text-center">
-                ${renderTableCellBadge(dish.bestellung)}
+              <td class="py-3.5 px-2.5 text-center">${dot(dish.vorkochbar)}</td>
+              <td class="py-3.5 px-2.5 text-center">${dot(dish.kinder)}</td>
+              <td class="py-3.5 px-2.5 text-center">${dot(dish.einkauf)}</td>
+              <td class="py-3.5 px-2.5 text-center">${dot(dish.einfach)}</td>
+              <td class="py-3.5 px-2.5 text-center">${dot(dish.bestellung, true)}</td>
+              <td class="py-3.5 px-2.5 text-center">${dot(dish.ballaststoffarm)}</td>
+              <td class="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap">
+                <a
+                  href="${recipeUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-terracotta hover:text-terracotta-hover hover:underline underline-offset-4"
+                  title="Auf Google nach einem Rezept für ${escapeHtml(dish.name)} suchen"
+                >
+                  <span>Rezept</span>
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
               </td>
             </tr>
           `;
         })
-        .join("");
-
-      // 2. Responsive Mobile-Karten rendern
-      dishesMobileCards.innerHTML = filtered
-        .map((dish) => {
-          const isSelected = state.currentDish && state.currentDish.id === dish.id;
-          const activeTags = PROPERTY_LABELS.filter((p) => dish[p.key] === "Ja")
-            .map(
-              (p) =>
-                `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-oliveSoft text-olive">${p.label}</span>`
-            )
-            .join("");
-
-          return `
-            <div
-              data-dish-id="${dish.id}"
-              class="dish-row p-4 cursor-pointer transition-colors ${isSelected ? "bg-terracottaSoft/45" : "hover:bg-linen/70"}"
-            >
-              <div class="font-medium text-espresso text-base">${escapeHtml(dish.essen)}</div>
-              <div class="mt-2 flex flex-wrap gap-1.5">
-                ${
-                  activeTags ||
-                  '<span class="text-xs text-espressoMuted">Keine speziellen Eigenschaften</span>'
-                }
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      // Klick auf Zeile/Karte übernimmt das Gericht oben in die Zufalls-Ansicht
-      document.querySelectorAll(".dish-row").forEach((el) => {
-        el.addEventListener("click", () => {
-          const id = Number(el.getAttribute("data-dish-id"));
-          const found = DISHES.find((d) => d.id === id);
-          if (found) {
-            displayFeaturedDish(found);
-            updateView(false);
-          }
-        });
-      });
+        .join('');
     }
 
     /**
-     * Setzt alle Filter auf "Alle" / leer zurück.
+     * Einfaches Escaping gegen HTML-Injection.
      */
-    function resetFilters() {
-      state.search = "";
-      state.vorkochbar = "all";
-      state.kinder = "all";
-      state.einkauf = "all";
-      state.einfach = "all";
-      state.bestellung = "all";
-      searchEssenInput.value = "";
-
-      syncFilterPillsUI();
-      updateView(true);
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // --- Event-Listener ---
-
-    searchEssenInput.addEventListener("input", (e) => {
-      state.search = e.target.value;
-      updateView(true);
-    });
-
-    clearSearchBtn.addEventListener("click", () => {
-      state.search = "";
-      searchEssenInput.value = "";
-      searchEssenInput.focus();
-      updateView(true);
-    });
-
-    document.querySelectorAll("[data-filter-col]").forEach((group) => {
-      const col = group.getAttribute("data-filter-col");
-      group.querySelectorAll(".pill-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state[col] = btn.getAttribute("data-val");
-          syncFilterPillsUI();
-          updateView(true);
-        });
-      });
-    });
-
-    resetFiltersBtn.addEventListener("click", resetFilters);
-    emptyResetBtn.addEventListener("click", resetFilters);
-
-    newRandomBtn.addEventListener("click", () => {
-      const filtered = getFilteredDishes();
-      pickRandomDish(filtered, true);
-      updateView(false);
-    });
-
-    document.querySelectorAll(".sort-th").forEach((th) => {
-      th.addEventListener("click", () => {
-        const col = th.getAttribute("data-sort");
-        if (state.sortCol === col) {
-          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
-        } else {
-          state.sortCol = col;
-          state.sortDir = col === "essen" ? "asc" : "desc";
-        }
-        syncSortIndicatorsUI();
-        updateView(false);
-      });
-    });
-
-    // Initialer Start
-    window.addEventListener("DOMContentLoaded", () => {
-      syncFilterPillsUI();
-      syncSortIndicatorsUI();
-      const initialFiltered = getFilteredDishes();
-      pickRandomDish(initialFiltered, false);
-      updateView(false);
+    // Initialisierung beim Laden der Seite
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('header-count').textContent = `${DISHES.length} Gerichte gesamt`;
+      renderFilters();
+      pickRandomDish();
     });
   </script>
 </body>
